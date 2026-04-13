@@ -7,9 +7,11 @@ export default function HomeScreen() {
            <Text style={styles.title}>Portal do aluno</Text> 
         </View>
         <View style={styles.container}>
+            <Text style={styles.emoji}>🎓</Text>
             <Text style={styles.text}>Bem-vindo à Tela Inicial</Text>
-            <Text style={styles.subtitle}>Seu portal acadêmico para acompanhar notas, horários e comunicados da instituição     </Text>
+            <Text style={styles.subtitle}>Seu portal acadêmico para acompanhar notas, horários e comunicados da instituição </Text>
         </View>
+        
         </>
     );
 }

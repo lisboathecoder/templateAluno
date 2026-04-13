@@ -26,13 +26,13 @@ export default function App() {
           },
           drawerActiveTintColor: '#1e40af',
           drawerActiveBackgroundColor: '#dbeafe',
-          drawerInactiveTintColor: '#ffffff',
+          drawerInactiveTintColor: '#1e40af',
           drawerLabelStyle: {
             fontSize: 16,
             fontWeight: '500',
           },
           drawerStyle: {
-            backgroundColor: 'f8fafc',
+            backgroundColor: '#f8fafc',
             width: 260,
           },
         }}

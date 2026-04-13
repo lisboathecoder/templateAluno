@@ -1,31 +1,41 @@
 import { View, Text, StyleSheet, ScrollView } from 'react-native';
 
-export default function TarefasScreen() {
-    const tarefas = [
-        {
-            id: 1,
-            titulo: 'Entregar atividade de lógica',
-            descricao: 'Completar exercícios de lógica de programação até sexta-feira.'
-        },
-        {
-            id: 2,
-            titulo: 'Revisar navegação',
-            descricao: 'Verificar fluxo de navegação entre telas da aplicação.'
-        },
-        {
-            id: 3,
-            titulo: 'Corrigir bugs no login',
-            descricao: 'Resolver problemas de autenticação e validação de formulário.'
-        }
-    ];
+const tarefas = [
+    {
+        id: 1,
+        title: 'Fazer redações testes para os vestibulares',
+        description: 'Escrever redações sobre temas atuais para praticar a escrita e argumentação.'
+    },
+    {
+        id: 2,
+        title: 'Estudar para a prova de português',
+        description: 'Revisar os conteúdos de argumentação e interpretação de texto para a prova da semana.'
+    },
+    {
+        id: 3,
+        title: 'Banco de Dados',
+        description: 'Modelar o banco de dados para o projeto.'
+    },
+    {
+        id: 4,
+        title: 'Projeto de Documentação',
+        description: 'Fazer a documentação do projeto do Makerthon.'
+    }
+];
 
+export default function TarefasScreen() {
     return (
-        <ScrollView style={styles.container}>
-            <Text style={styles.title}>📋 Minhas Tarefas</Text>
+        <ScrollView contentContainerStyle={styles.container}>
+            <View style={styles.header}>
+                <Text style={styles.emoji}>📝</Text>
+                <Text style={styles.text}>Tarefas</Text>
+                <Text style={styles.subtitle}>Suas atividades pendentes</Text>
+            </View>
+
             {tarefas.map((tarefa) => (
                 <View key={tarefa.id} style={styles.card}>
-                    <Text style={styles.tarefaTitulo}>{tarefa.titulo}</Text>
-                    <Text style={styles.tarefaDescricao}>{tarefa.descricao}</Text>
+                    <Text style={styles.cardTitle}>{tarefa.title}</Text>
+                    <Text style={styles.cardDesc}>{tarefa.description}</Text>
                 </View>
             ))}
         </ScrollView>
@@ -34,10 +44,14 @@ export default function TarefasScreen() {
 
 const styles = StyleSheet.create({
     container: {
-        flex: 1,
+        flexGrow: 1,
+        padding: 24,
+        backgroundColor: '#f0f4ff',
+    },
+    header: {
         alignItems: 'center',
-        justifyContent: 'center',
-        backgroundColor: '#f0f0f0',
+        marginBottom: 32,
+        marginTop: 16,
     },
     emoji: {
         fontSize: 48,
@@ -52,5 +66,29 @@ const styles = StyleSheet.create({
         fontSize: 16,
         color: '#64748b',
         marginTop: 8,
+    },
+    card: {
+        backgroundColor: '#ffffff',
+        padding: 20,
+        borderRadius: 12,
+        marginBottom: 16,
+        borderLeftWidth: 4,
+        borderLeftColor: '#1e40af',
+        elevation: 3,
+        shadowColor: '#000',
+        shadowOpacity: 0.1,
+        shadowRadius: 4,
+        shadowOffset: { width: 0, height: 2 },
+    },
+    cardTitle: {
+        fontSize: 18,
+        fontWeight: 'bold',
+        color: '#1e40af',
+        marginBottom: 6,
+    },
+    cardDesc: {
+        fontSize: 14,
+        color: '#475569',
+        lineHeight: 20,
     },
 });
